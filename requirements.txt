@@ -1,9 +1,3 @@
-#!/bin/bash
-# ------------------------------------------------------------
-# @Author: sulibao(cn-chengdu)
-# @Email: sulibao2003@163.com
-# @Last Modified by: sulibao(cn-chengdu)
-# @Description: If you have any questions, please contact me at the above email address.
-# ------------------------------------------------------------
-
-mysql-connector-python==8.0.28
+# Install only the driver needed for your databases, or install both.
+mysql-connector-python>=8.0.28,<9.0
+psycopg2-binary>=2.9.9,<3.0

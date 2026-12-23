@@ -1,0 +1,36 @@
+{
+  "source": {
+    "type": "mysql",
+    "host": "source-db.internal",
+    "port": 3306,
+    "user": "compare_reader",
+    "password_env": "SOURCE_DB_PASSWORD"
+  },
+  "target": {
+    "type": "postgresql",
+    "host": "target-db.internal",
+    "port": 5432,
+    "user": "compare_reader",
+    "password_env": "TARGET_DB_PASSWORD"
+  },
+  "mappings": [
+    {
+      "id": "orders",
+      "source_database": "orders",
+      "target_database": "orders",
+      "target_schema": "public",
+      "include": ["*"],
+      "exclude": ["*_tmp"],
+      "table_name_case": "exact"
+    }
+  ],
+  "collection": {
+    "concurrency": 4,
+    "timeout_seconds": 300,
+    "retries": 0,
+    "retry_backoff_seconds": 0.5,
+    "count_mode": "exact",
+    "include_views": false
+  },
+  "output_dir": "compare_results"
+}
